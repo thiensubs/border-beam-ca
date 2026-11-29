@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2 — 2026-11-29
+
+- README: the video must be a repo asset to render on GitHub (a cross-origin
+  tgcloud `<video>` is sanitized out), so the showcase mp4 is served from
+  `assets/` again; a link to the tgcloud hub copy is kept next to it.
+
 ## 0.1.1 — 2026-11-29
 
 - README: video now served from the tgcloud hub (same showcase, byte-identical),
