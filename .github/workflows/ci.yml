@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: build + self-test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-14, macos-15]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build
+        run: swift build
+
+      - name: Self-test (no Xcode, no window)
+        run: swift run BeamBorderSelfTest
+
+      - name: Demo asset present
+        run: test -f assets/beam-demo.gif && test -f assets/beam-showcase.mp4
+
+      - name: Package manifest parses
+        run: swift package describe > /dev/null
+
+  release:
+    name: tag release on a version bump
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: macos-15
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify tag matches a CHANGELOG version
+        run: |
+          grep -q "## ${GITHUB_REF_NAME#v}" CHANGELOG.md || {
+            echo "CHANGELOG has no '## ${GITHUB_REF_NAME#v}' heading"; exit 1; }
+      - name: Build release binary
+        run: swift build -c release
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          body: "See CHANGELOG.md for what changed."
