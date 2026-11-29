@@ -4,7 +4,7 @@ A little light that runs round the edge of a box, to say **this is working**.
 
 One `NSView`. No Metal, no per-frame drawing — Core Animation runs the walk.
 
-<video src="assets/beam-showcase.mp4" controls width="420" poster="assets/beam-demo.gif"></video>
+<video src="https://app8601830087.tgcloud.ai/s/beam-showcase@1.0.0.mp4" controls width="420" poster="assets/beam-demo.gif"></video>
 
 ## The light, in kid words
 
