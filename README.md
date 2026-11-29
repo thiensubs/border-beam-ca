@@ -4,9 +4,9 @@ A little light that runs round the edge of a box, to say **this is working**.
 
 One `NSView`. No Metal, no per-frame drawing — Core Animation runs the walk.
 
-<video src="assets/beam-showcase.mp4" controls width="420" poster="assets/beam-demo.gif"></video>
+<img src="assets/beam-demo.gif" width="420" alt="A light runs around the edge of a card">
 
-[Watch the same video on the tgcloud hub](https://app8601830087.tgcloud.ai/s/video-demo.html).
+[▶ Watch the showcase video (tgcloud)](https://app8601830087.tgcloud.ai/s/video-demo.html)
 
 ## The light, in kid words
 

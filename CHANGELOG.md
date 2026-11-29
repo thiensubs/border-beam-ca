@@ -2,9 +2,11 @@
 
 ## 0.1.2 — 2026-11-29
 
-- README: the video must be a repo asset to render on GitHub (a cross-origin
-  tgcloud `<video>` is sanitized out), so the showcase mp4 is served from
-  `assets/` again; a link to the tgcloud hub copy is kept next to it.
+- README: GitHub does not render `<video>` in Markdown (verified: both an
+  absolute tgcloud `src` and a repo-relative `assets/…` `src` are sanitized to
+  an empty paragraph). The in-README animation is now the committed
+  `beam-demo.gif` via `<img>`, with the full showcase video one click away on
+  the tgcloud hub.
 
 ## 0.1.1 — 2026-11-29
 
