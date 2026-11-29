@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 — 2026-11-29
+
+- README: video now served from the tgcloud hub (same showcase, byte-identical),
+  content tightened to ~70 lines.
+- CI: actions bumped to Node 24 (`checkout@v7`, `action-gh-release@v3`).
+
 ## 0.1.0 — 2026-11-28
 
 - Initial release: `BeamBorderView`, `CoreAnimationBeamRenderer`, and the
